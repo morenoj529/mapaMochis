@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa de Movilidad Sustentable – Los Mochis</title>
+
+  <!-- Leaflet CSS (local) -->
+  <link rel="stylesheet" href="lib/leaflet.css" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Sidebar / legend -->
+  <div id="sidebar">
+    <h1>🗺️ Movilidad Sustentable</h1>
+    <p class="subtitle">Los Mochis y alrededores</p>
+
+    <div class="legend-section">
+      <h2>Propuestas</h2>
+
+      <label class="layer-toggle">
+        <input type="checkbox" id="toggle-brt" checked />
+        <span class="dot brt"></span> Rutas BRT
+      </label>
+
+      <label class="layer-toggle">
+        <input type="checkbox" id="toggle-ciclovias" checked />
+        <span class="dot ciclovias"></span> Ciclovías
+      </label>
+
+      <label class="layer-toggle">
+        <input type="checkbox" id="toggle-calles" checked />
+        <span class="dot calles"></span> Mejora de calles
+      </label>
+
+      <label class="layer-toggle">
+        <input type="checkbox" id="toggle-rotondas" checked />
+        <span class="dot rotondas"></span> Rotondas propuestas
+      </label>
+
+      <label class="layer-toggle">
+        <input type="checkbox" id="toggle-semaforos" checked />
+        <span class="dot semaforos"></span> Semáforos inteligentes
+      </label>
+
+      <label class="layer-toggle">
+        <input type="checkbox" id="toggle-paradas" checked />
+        <span class="dot paradas"></span> Paradas de transporte público
+      </label>
+    </div>
+
+    <div class="legend-section">
+      <h2>Acerca del proyecto</h2>
+      <p>Este mapa visualiza propuestas de movilidad urbana sustentable para reducir la dependencia del automóvil particular, mejorar la seguridad vial y disminuir las emisiones de CO₂ en Los Mochis, Sinaloa.</p>
+      <p>Las propuestas se basan en datos de tráfico, densidad poblacional y patrones de movilidad de la ciudad.</p>
+    </div>
+
+    <div class="legend-section">
+      <h2>Estadísticas</h2>
+      <div class="stats">
+        <div class="stat"><strong id="stat-brt">3</strong><span>Corredores BRT</span></div>
+        <div class="stat"><strong id="stat-ciclovias">8</strong><span>km Ciclovías</span></div>
+        <div class="stat"><strong id="stat-rotondas">6</strong><span>Rotondas</span></div>
+        <div class="stat"><strong id="stat-semaforos">12</strong><span>Semáforos</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map container -->
+  <div id="map"></div>
+
+  <!-- Info panel shown when a feature is clicked -->
+  <div id="info-panel" class="hidden">
+    <button id="info-close">✕</button>
+    <h3 id="info-title"></h3>
+    <p id="info-desc"></p>
+    <ul id="info-list"></ul>
+  </div>
+
+  <!-- Leaflet JS (local) -->
+  <script src="lib/leaflet.js"></script>
+
+  <script src="map.js"></script>
+</body>
+</html>
