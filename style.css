@@ -1,0 +1,270 @@
+/* ============================================================
+   Mapa de Movilidad Sustentable – Los Mochis
+   style.css
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+}
+
+/* ---------- Layout ---------- */
+#sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100%;
+  background: #16213e;
+  overflow-y: auto;
+  padding: 20px 16px;
+  z-index: 1000;
+  box-shadow: 2px 0 12px rgba(0,0,0,0.5);
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  left: 280px;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+}
+
+/* ---------- Sidebar typography ---------- */
+#sidebar h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #e94560;
+  line-height: 1.3;
+}
+
+#sidebar .subtitle {
+  font-size: 0.8rem;
+  color: #a0aec0;
+  margin-bottom: 20px;
+}
+
+.legend-section {
+  margin-bottom: 20px;
+  border-top: 1px solid #0f3460;
+  padding-top: 14px;
+}
+
+.legend-section h2 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #718096;
+  margin-bottom: 10px;
+}
+
+.legend-section p {
+  font-size: 0.78rem;
+  color: #a0aec0;
+  line-height: 1.55;
+  margin-bottom: 8px;
+}
+
+/* ---------- Layer toggles ---------- */
+.layer-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #cbd5e0;
+  padding: 5px 0;
+  user-select: none;
+}
+
+.layer-toggle input[type="checkbox"] {
+  appearance: none;
+  width: 34px;
+  height: 18px;
+  background: #2d3748;
+  border-radius: 9px;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.layer-toggle input[type="checkbox"]::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #718096;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.layer-toggle input[type="checkbox"]:checked {
+  background: #e94560;
+}
+
+.layer-toggle input[type="checkbox"]:checked::after {
+  transform: translateX(16px);
+  background: #fff;
+}
+
+/* Colour dots */
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot.brt        { background: #e94560; }
+.dot.ciclovias  { background: #48bb78; }
+.dot.calles     { background: #ed8936; }
+.dot.rotondas   { background: #9f7aea; }
+.dot.semaforos  { background: #f6e05e; }
+.dot.paradas    { background: #63b3ed; }
+
+/* ---------- Stats ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat {
+  background: #0f3460;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat strong {
+  font-size: 1.5rem;
+  color: #e94560;
+}
+
+.stat span {
+  font-size: 0.7rem;
+  color: #a0aec0;
+}
+
+/* ---------- Info panel ---------- */
+#info-panel {
+  position: fixed;
+  bottom: 24px;
+  left: 304px;
+  width: 300px;
+  background: #16213e;
+  border: 1px solid #0f3460;
+  border-radius: 10px;
+  padding: 16px;
+  z-index: 1001;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  transition: opacity 0.2s;
+}
+
+#info-panel.hidden {
+  display: none;
+}
+
+#info-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #718096;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#info-close:hover {
+  color: #e94560;
+}
+
+#info-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #e94560;
+  margin-bottom: 8px;
+  padding-right: 20px;
+}
+
+#info-desc {
+  font-size: 0.82rem;
+  color: #a0aec0;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+#info-list {
+  font-size: 0.8rem;
+  color: #cbd5e0;
+  padding-left: 18px;
+  line-height: 1.7;
+}
+
+/* ---------- Leaflet popup override ---------- */
+.leaflet-popup-content-wrapper {
+  background: #16213e;
+  border: 1px solid #0f3460;
+  color: #cbd5e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+}
+
+.leaflet-popup-tip {
+  background: #16213e;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.leaflet-popup-content b {
+  color: #e94560;
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  #sidebar {
+    width: 100%;
+    height: auto;
+    max-height: 40vh;
+    position: fixed;
+    bottom: 0;
+    top: auto;
+    left: 0;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.5);
+  }
+
+  #map {
+    left: 0;
+    bottom: 40vh;
+    top: 0;
+  }
+
+  #info-panel {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    bottom: calc(40vh + 8px);
+  }
+}
